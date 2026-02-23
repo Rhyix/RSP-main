@@ -1,0 +1,160 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  font-family: 'Manrope', 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: rgb(15 23 42);
+}
+
+/* Prevent Edge/IE native password reveal/clear controls (avoids duplicate eye icon). */
+input[type='password']::-ms-reveal,
+input[type='password']::-ms-clear {
+  display: none;
+}
+
+/* Hide native password decorations in WebKit-based browsers. */
+input[type='password']::-webkit-credentials-auto-fill-button,
+input[type='password']::-webkit-strong-password-auto-fill-button,
+input[type='password']::-webkit-textfield-decoration-container {
+  display: none !important;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@page {
+  size: 8.5in 13in;
+  margin: 0.5in;
+}
+
+.print-root {
+  width: 7.5in;
+  margin: 0 auto;
+  background: white;
+}
+
+.weekly-print-pages {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.weekly-print-sheet {
+  width: 7.5in;
+  height: 12in;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.weekly-print-page-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.weekly-print-page {
+  break-after: page;
+  page-break-after: always;
+  overflow: hidden;
+}
+
+.weekly-print-page:last-child {
+  break-after: auto;
+  page-break-after: auto;
+}
+
+.weekly-print-header,
+.weekly-print-footer {
+  width: 100%;
+  max-width: 100%;
+  display: block;
+}
+
+@media print {
+  html,
+  body {
+    width: 8.5in;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .weekly-print-pages {
+    gap: 0 !important;
+  }
+
+  .print-sheet {
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .print-root {
+    width: 7.5in !important;
+    margin: 0 auto !important;
+  }
+
+  .weekly-print-sheet {
+    width: 7.5in !important;
+    height: 12in !important;
+    margin: 0 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+  }
+
+  .weekly-print-page-content {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .weekly-print-page {
+    margin: 0 !important;
+    padding: 0 !important;
+    break-after: page;
+    page-break-after: always;
+    overflow: hidden !important;
+  }
+
+  .weekly-print-page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .weekly-print-footer-wrap {
+    page-break-inside: avoid !important;
+  }
+
+  .weekly-print-sheet table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+
+  .print-table thead {
+    display: table-header-group;
+  }
+
+  .print-table tr,
+  .print-table td,
+  .print-table th {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
